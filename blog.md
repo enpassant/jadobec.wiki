@@ -40,10 +40,50 @@ Sajnos a tapasztalatunk és a kritikák alapján látjuk, hogy nem jó tulajdons
 
 1. külön fejleszthető legyen a relációs rész és az adatmodell rész,
 2. érthetőség megkönnyítése,
-3. egyszerű és kombinálható legyen,
-3. karbantarthatóság növelése,
-4. tesztelés megkönnyítése.
+3. egyszerű legyen,
+4. kombinálható legyen (mint a lego),
+5. karbantarthatóság növelése,
+6. tesztelés megkönnyítése.
 
 Ezek a célok szöges ellentétben állnak az ORM céljaival! Itt az ORM pontjai nem célok, sőt!
 
 Ezen célok figyelembevételével fejlesztettem egy kis relációs adatbázis kezelő modult, ez a jadobec.
+
+# Jadobec
+
+Célok és megvalósításuk:
+
+## 1. Külön fejleszthető legyen a relációs rész és az adatmodell rész
+
+A megvalósítás lényege, hogy nem rejtjük el a relációs részt (sql), csak nagyon leegyszerűsítjük annak használatát. Pl.:
+```java
+Repository.query(
+    "SELECT id_user, name FROM user ORDER BY name",
+    rs -> User.of(rs.getInt(1), rs.getString(2))
+);
+```
+
+## 2. Érthetőség megkönnyítése
+
+Itt az elsődleges, hogy semmilyen esetben sem dobunk exceptiont, minden hibát kezelünk. Erre való az `Either` és a `Failure` osztály. Pl.:
+```java
+final Either<Failure, User> expectedUser = User.of(2, "Jane Doe");
+```
+
+Mindent explicit meg kell adni, pl. a tranzakciókat is:
+```java
+Repository.transaction(() ->
+    createDb().then(
+        insertData()
+    )
+);
+```
+Itt a `createDb` és az `insertData` egy tranzakcióban fog futni.
+
+## 3. Egyszerű legyen
+
+## 4. Kombinálható legyen (mint a lego)
+
+## 5. Karbantarthatóság növelése
+
+## 6. Tesztelés megkönnyítése
