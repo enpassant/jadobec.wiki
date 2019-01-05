@@ -30,16 +30,20 @@ Rengeteg cikk foglalkozik az ORM problémáival:
 
 A kérdés nehéz, mivel az eredmény inkább hasonlít egy absztrakt festményre, mint egy karikatúrára.
 Talán:
-1. az objektumok és a relációs adatok összerendelésének megkönnyítése,
-2. a programozók elől a relációs adatkezelés elrejtése,
+1. az objektumok és a relációs adatok egyszeri és általános összerendelése,
+2. a programozók elől a relációs adatkezelés elrejtése (pl. SQL),
 3. csak a domain modellre és business logikára kelljen összpontosítani.
 
 Sajnos a tapasztalatunk és a kritikák alapján látjuk, hogy nem ezek a lényeges elemek.
 
 ### Mik lehetnek a lényeges elemek?
+
 1. külön fejleszthető legyen a relációs rész és az adatmodell rész,
 2. érthetőség megkönnyítése,
+3. egyszerű és kombinálható legyen,
 3. karbantarthatóság növelése,
 4. tesztelés megkönnyítése.
 
-Ezek a célok szöges ellentétben állnak az ORM céljaival!
+Ezek a célok szöges ellentétben állnak az ORM céljaival! Itt az ORM pontjai nem célok, sőt!
+
+Ezen célok figyelembevételével fejlesztettem egy kis relációs adatbázis kezelő modult, ez a jadobec.
