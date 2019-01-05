@@ -38,7 +38,7 @@ Sajnos a tapasztalatunk és a kritikák alapján látjuk, hogy nem jó tulajdons
 
 ### Mik lehetnek a lényeges elemek?
 
-1. külön fejleszthető legyen a relációs rész és az adatmodell rész,
+1. külön fejleszthető legyen a relációs rész és a kód rész (adatmodell, business logika),
 2. érthetőség megkönnyítése,
 3. egyszerű legyen,
 4. kombinálható legyen (mint a lego),
@@ -53,15 +53,18 @@ Ezen célok figyelembevételével fejlesztettem egy kis relációs adatbázis ke
 
 Célok és megvalósításuk:
 
-## 1. Külön fejleszthető legyen a relációs rész és az adatmodell rész
+## 1. Külön fejleszthető legyen a relációs rész és a kód rész (adatmodell, business logika)
 
-A megvalósítás lényege, hogy nem rejtjük el a relációs részt (sql), csak nagyon leegyszerűsítjük annak használatát. Pl.:
+A megvalósítás lényege, hogy nem rejtjük el a relációs részt, csak nagyon leegyszerűsítjük annak használatát. Meg kell adni az SQL-t, a lekérdezés eredményét explicit map-elni kell. Pl.:
 ```java
-Repository.query(
-    "SELECT id_user, name FROM user ORDER BY name",
-    rs -> User.of(rs.getInt(1), rs.getString(2))
+Repository.querySingle(
+    "SELECT id_user, name FROM user WHERE id_user=? ORDER BY name",
+    rs -> User.of(rs.getInt(1), rs.getString(2)),
+    idUser
 );
 ```
+
+Ezáltal teljesen külön fejlődhet a relációs rész és kód rész, mert egyiknek sincs szoros ráhatása a másikra. Elfelejthetjük a `database first`, vagy `code first` megközelítéseket, akár mind a kettőt egymás mellett tervezhetjük, fejleszthetjük.
 
 ## 2. Érthetőség megkönnyítése
 
@@ -72,18 +75,95 @@ final Either<Failure, User> expectedUser = User.of(2, "Jane Doe");
 
 Mindent explicit meg kell adni, pl. a tranzakciókat is:
 ```java
-Repository.transaction(() ->
-    createDb().then(
-        insertData()
-    )
-);
+private static final DbCommand<Integer> createAndFill =
+    Repository.transaction(() ->
+        createDb().then(
+            insertData()
+        )
+    );
 ```
 Itt a `createDb` és az `insertData` egy tranzakcióban fog futni.
 
 ## 3. Egyszerű legyen
 
+A **mi** kerüljön előtérbe, a **hogyan** legyen rejtve. 
+Korábban már láttunk erre példát a lekérdezésnél (1.), illetve a tranzakciókezelésnél (2.), illetve a következő pontokban szereplő példák is mind ezt támasztják alá.
+Az nem érdekel minket, hogy hogyan lesz futtatva a lekérdezés, hogyan hívódik meg az eredmény mappelése, illetve hogyan lesznek a paraméterek feloldva, hiba esetén hová ugrik el (sehova!). Minket csak az érdekel, hogy mi a lekérdezés, mi a mappelő függvény, illetve mik a paraméterek.
+
 ## 4. Kombinálható legyen (mint a lego)
+
+A kombinálhatóságért elsődlegesen a `DbCommand` osztály felel.
+```java
+public interface DbCommand<T> extends Function<Connection, Either<Failure, T>>
+```
+
+Ez gyakorlatilag egy függvény, ami egy `Connection`-höz egy visszatérési értéket rendel, ami esetleg lehet hibaérték is. A `DbCommand` fel van ruházva egy pár segéd metódussal, aminek segítségével ezeket egymással vagy más függvényekkel könnyedén kombinálhatjuk. Korábban láttuk a tranzakciónál a `createDb` és az `insertData` metódusok hogyan voltak kombinálva (`then`-nel). Így néznek ki:
+```java
+private static DbCommand<Integer> createDb() {
+    return Repository.batchUpdate(
+        "CREATE TABLE user(" +
+            "id_user INT auto_increment, " +
+            "name VARCHAR(50) NOT NULL " +
+        ")",
+        "CREATE INDEX user_name ON user(name)",
+        "CREATE TABLE email(" +
+            "id_email INT auto_increment, " +
+            "id_user INT NOT NULL, " +
+            "email VARCHAR(50) NOT NULL, " +
+            "importance INT NULL, " +
+            "validated BOOLEAN NOT NULL " +
+        ")",
+        "CREATE INDEX email_email ON email(email)"
+    );
+}
+
+private static DbCommand<Integer> insertData() {
+    return Repository.batchUpdate(
+        "INSERT INTO user(id_user, name) VALUES(1, 'John Doe')",
+        "INSERT INTO email(id_user, email, validated) " +
+        "  VALUES(1, 'john.doe@doe.com', '0')",
+        "INSERT INTO email(id_user, email, validated) " +
+        "  VALUES(1, 'john@doe.com', '1')",
+        "INSERT INTO user(id_user, name) VALUES(2, 'Jane Doe')",
+        "INSERT INTO email(id_user, email, validated) " +
+        "  VALUES(2, 'jane.doe@doe.com', '1')",
+        "INSERT INTO email(id_user, email, validated, importance) " +
+        "  VALUES(2, 'jane@doe.com', '0', 1)",
+        "INSERT INTO email(id_user, email, validated) " +
+        "  VALUES(2, 'janedoe@doe.com', '1')",
+        "INSERT INTO user(id_user, name) VALUES(3, 'Jake Doe')"
+    );
+}
+```
+
+`Repository.transaction` eredménye is egy `DbCommand`, így az további más függvényekkel kombinálható.
+
+Itt van egy másik példa, aminek az eredménye szintén egy `DbCommand`:
+```java
+queryNumericData()
+    .map(items -> items
+        .filter(record ->
+            record.fieldOrElse("title", "").equals("sin(x)")
+        )
+        //.peek(System.out::println)
+        .map(NumericTest::calcReciprocal)
+        //.peek(System.out::println)
+        .filter(NumericTest::isFieldYIsRight)
+        //.peek(System.out::println)
+        .map(NumericTest::mapFieldYRight)
+        .reduce(BigDecimal::add)
+    ).forEach(sum ->
+        assertEquals(Optional.of(new BigDecimal(0)), sum)
+    )
+```
+
+Itt is láthatjuk, hogy milyen könnyen és mennyi mindent kombinálhatunk (szűrés, mappelés, redukálás /összegzés/), és milyen egyszerűen logolhatunk is akár.
+
+A `DbCommand` egy függvény (adat), ami nem csinál semmit, amíg nem alkalmazzuk egy `Connection`-re. Egy egy `DbCommand` összeállítása, tárolása teljesen elválhat az alkalmazásától.
 
 ## 5. Karbantarthatóság növelése
 
+Ez a pont félig meddig feleslegesen szerepel, mert ez következik az összes többiből.
+
 ## 6. Tesztelés megkönnyítése
+
