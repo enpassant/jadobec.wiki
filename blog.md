@@ -34,7 +34,7 @@ Talán:
 2. a programozók elől a relációs adatkezelés elrejtése (pl. SQL),
 3. csak a domain modellre és business logikára kelljen összpontosítani.
 
-Sajnos a tapasztalatunk és a kritikák alapján látjuk, hogy nem ezek a lényeges elemek.
+Sajnos a tapasztalatunk és a kritikák alapján látjuk, hogy nem jó tulajdonságok lettek lényegesnek kiemelve.
 
 ### Mik lehetnek a lényeges elemek?
 
