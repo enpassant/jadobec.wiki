@@ -1,0 +1,17 @@
+Az absztrakció olyan, mint a kétélű fegyver. Életmentő ha jól használjuk, de az életünket veszélyezteti, ha visszafelé sül el :smile:
+
+**absztrakció**
+
+Elvonatkoztatás, elvonás, lényeges tulajdonságok kiemelése, elkülönítése.
+
+Ha jól használjuk, akkor olyan, mint a karikatúra, könnyen megérti mindenki, hogy mi volt a művész szándéka.
+Ha rosszul, akkor olyan, mint az [absztrakt festmény](https://hu.wikipedia.org/wiki/Absztrakt_m%C5%B1v%C3%A9szet#/media/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg), mindenki mást ért alatta.
+
+A kulcs abban van, hogy mit tekintünk lényegesnek, mit emelünk ki. A programozásban is vannak absztrakciók, ahol a lényeg kicsit félremegy és ezért többet ártanak, mint amennyit használnak. Most az egyik ilyenről lesz szó, az ORM-ről.
+
+# Mi a baj az ORM-mel?
+
+Rengeteg cikk foglalkozik az ORM problémáival:
+[The Vietnam of Computer Science](http://blogs.tedneward.com/post/the-vietnam-of-computer-science/)
+[ORM is an anti-pattern](http://seldo.com/weblog/2011/08/11/orm_is_an_antipattern)
+[How Hibernate Almost Ruined My Career](https://www.toptal.com/java/how-hibernate-ruined-my-career)
