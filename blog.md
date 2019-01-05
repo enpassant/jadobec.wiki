@@ -17,7 +17,7 @@ Rengeteg cikk foglalkozik az ORM problémáival:
 * [How Hibernate Almost Ruined My Career](https://www.toptal.com/java/how-hibernate-ruined-my-career)
 * [ORM Is an Offensive Anti-Pattern](https://www.yegor256.com/2014/12/01/orm-offensive-anti-pattern.html)
 
-**Címszavakban** (lásd az első cikkben)
+**Címszavakban** (lásd részletesen az első cikkben)
 * The Object-Relational Impedence Mismatch
 * The Object-to-Table Mapping Problem
 * The Schema-Ownership Conflict
