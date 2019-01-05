@@ -9,9 +9,20 @@ Ha rosszul, akkor olyan, mint az [absztrakt festmény](https://hu.wikipedia.org/
 
 A kulcs abban van, hogy mit tekintünk lényegesnek, mit emelünk ki. A programozásban is vannak absztrakciók, ahol a lényeg kicsit félremegy és ezért többet ártanak, mint amennyit használnak. Most az egyik ilyenről lesz szó, az ORM-ről.
 
-# Mi a baj az ORM-mel?
+## Mi a baj az ORM-mel?
 
 Rengeteg cikk foglalkozik az ORM problémáival:
-[The Vietnam of Computer Science](http://blogs.tedneward.com/post/the-vietnam-of-computer-science/)
-[ORM is an anti-pattern](http://seldo.com/weblog/2011/08/11/orm_is_an_antipattern)
-[How Hibernate Almost Ruined My Career](https://www.toptal.com/java/how-hibernate-ruined-my-career)
+* [The Vietnam of Computer Science](http://blogs.tedneward.com/post/the-vietnam-of-computer-science/)
+* [ORM is an anti-pattern](http://seldo.com/weblog/2011/08/11/orm_is_an_antipattern)
+* [How Hibernate Almost Ruined My Career](https://www.toptal.com/java/how-hibernate-ruined-my-career)
+* [ORM Is an Offensive Anti-Pattern](https://www.yegor256.com/2014/12/01/orm-offensive-anti-pattern.html)
+
+**Címszavakban** (lásd az első cikkben)
+* The Object-Relational Impedence Mismatch
+* The Object-to-Table Mapping Problem
+* The Schema-Ownership Conflict
+* The Dual-Schema Problem
+* Entity Identity Issues
+* The Data Retrieval Mechansim Concern
+* The Partial-Object Problem and the Load-Time Paradox
+
