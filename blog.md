@@ -84,6 +84,8 @@ private static final DbCommand<Integer> createAndFill =
 ```
 Itt a `createDb` és az `insertData` egy tranzakcióban fog futni.
 
+A harmadik nagyon fontos dolog, hogy segíti, sőt inspirálja az immutable adatok használatát, illetve az alkalmazás adatszerkezetek validálását, a fellépő hibák explicit, de könnyű kezelését.
+
 ## 3. Egyszerű legyen
 
 A **mi** kerüljön előtérbe, a **hogyan** legyen rejtve. 
