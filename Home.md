@@ -1,3 +1,3 @@
 Welcome to the jadobec wiki!
 
-[Blog](blog) in hungarian
+[Miért jobb a jadobec, mint az ORM](blog)
