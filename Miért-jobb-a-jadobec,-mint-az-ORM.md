@@ -99,7 +99,7 @@ A kombinálhatóságért elsődlegesen a `DbCommand` osztály felel.
 public interface DbCommand<T> extends Function<Connection, Either<Failure, T>>
 ```
 
-Ez gyakorlatilag egy függvény, ami egy `Connection`-höz egy visszatérési értéket rendel, ami lehet hibaérték vagy rendes érték is. A `DbCommand` fel van ruházva egy pár segéd metódussal, aminek segítségével ezeket egymással vagy más függvényekkel könnyedén kombinálhatjuk. Korábban láttuk a tranzakciónál a `createDb` és az `insertData` metódusok hogyan voltak kombinálva (`then`-nel). Így néznek ki:
+Ez gyakorlatilag egy függvény, ami egy `Connection`-höz egy visszatérési értéket rendel, ami lehet hibaérték vagy rendes érték. A `DbCommand` fel van ruházva egy pár segéd metódussal, aminek segítségével ezeket egymással vagy más függvényekkel könnyedén kombinálhatjuk. Korábban láttuk a tranzakciónál a `createDb` és az `insertData` metódusok hogyan voltak kombinálva (`then`-nel). Így néznek ki:
 ```java
 private static DbCommand<Integer> createDb() {
     return Repository.batchUpdate(
