@@ -7,7 +7,7 @@ Elvonatkoztatás, elvonás, lényeges tulajdonságok kiemelése, elkülönítés
 Ha jól használjuk, akkor olyan, mint a karikatúra, könnyen megérti mindenki, hogy mi volt a művész szándéka.
 Ha rosszul, akkor olyan, mint az [absztrakt festmény](https://hu.wikipedia.org/wiki/Absztrakt_m%C5%B1v%C3%A9szet#/media/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg), mindenki mást ért alatta.
 
-A kulcs abban van, hogy mit tekintünk lényegesnek, mit emelünk ki. A programozásban is vannak absztrakciók, ahol a lényeg kicsit félremegy és ezért többet ártanak, mint amennyit használnak. Most az egyik ilyenről lesz szó, az ORM-ről.
+A kulcs abban van, hogy mit tekintünk lényegesnek, mit emelünk ki. A programozásban vannak olyan absztrakciók, ahol a lényeg kicsit félremegy és ezért többet ártanak, mint amennyit használnak. Most az egyik ilyenről lesz szó, az ORM-ről.
 
 ## Mi a baj az ORM-mel?
 
