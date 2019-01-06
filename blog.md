@@ -64,7 +64,7 @@ Repository.querySingle(
 );
 ```
 
-Ezáltal teljesen külön fejlődhet a relációs rész és kód rész, mert egyiknek sincs szoros ráhatása a másikra. Elfelejthetjük a `database first`, vagy `code first` megközelítéseket, akár mind a kettőt egymás mellett tervezhetjük, fejleszthetjük.
+Ezáltal teljesen külön fejlődhet a relációs rész és kód rész, mert egyiknek sincs szoros ráhatása a másikra. Elfelejthetjük a `database first`, vagy `code first` megközelítéseket, akár mind a kettőt egymás mellett tervezhetjük, fejleszthetjük vagy akár módosíthatjuk.
 
 ## 2. Érthetőség megkönnyítése
 
