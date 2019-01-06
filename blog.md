@@ -168,3 +168,56 @@ Ez a pont félig meddig feleslegesen szerepel, mert ez következik az összes t�
 ## 6. Tesztelés megkönnyítése
 
 Az egyes adatbázis kezelő kódjainkat roppant egyszerűen tudjuk tesztelni.
+Készítsünk egy memória Repository-t:
+```java
+private static Either<Failure, Repository> createRepository() {
+    return Repository.create(
+        "org.h2.jdbcx.JdbcDataSource",
+        "SELECT 1",
+        Tuple2.of("URL", "jdbc:h2:mem:")
+    );
+}
+```
+Készítsünk egy kis függvényt, ami megkönnyíti a tesztek írását:
+```java
+private static <T> void checkDbCommand(DbCommand<T> testDbCommand) {
+    final Either<Failure, T> repositoryOrFailure = createRepository()
+        .flatMap(repository ->
+            repository.use(
+                testDbCommand
+            )
+        );
+
+    assertTrue(
+        repositoryOrFailure.toString(),
+        repositoryOrFailure.right().isPresent()
+    );
+}
+```
+Létrehoz egy repositoryt, majd a paraméterben kapott `DbCommand`-ot futtatja, az eredményt ellenőrzi, hogy helyes értéket adott-e vissza.
+
+Ezek után egy teszt megírása roppant egyszerű:
+```java
+@Test
+public void testTempUsers() {
+    final List<Either<Failure, User>> expectedUsers = Arrays.asList(
+        User.of(3, "Jake Doe"),
+        User.of(2, "Jane Doe"),
+        User.of(1, "John Doe")
+    );
+
+    checkDbCommand(
+        createAndFill.then(
+            queryUsers()
+        ).forEach(users ->
+            assertArrayEquals(
+                expectedUsers.toArray(),
+                users.collect(Collectors.toList()).toArray()
+            )
+        )
+    );
+}
+```
+Összeállítjuk az elvárt kimenetet, majd a `checkDbCommand` segítségével futtatjuk és ellenőrizzük a kívánt adatbázis parancsunkat. Ebben az esetben létrehozzuk a korábban látott `user` és `email` táblákat, indexeket rakunk rájuk, feltöltjük teszt adatokkal, mindezt tranzakciósan, majd lekérdezzük a felhasználókat. Az eredményül kapott `stream`-et listává alakítjuk, majd ellenőrizzük, hogy megfelelő választ kaptunk-e.
+
+A sebességre sem lesz panaszunk. Pl. a `ContactTest` teszt osztályban 5 hasonló teljes teszt található -, adatbázis létrehozással, feltöltéssel és lekérdezéssel -, a laptopomon mindezt 0,2 másodperc alatt futtatja.
