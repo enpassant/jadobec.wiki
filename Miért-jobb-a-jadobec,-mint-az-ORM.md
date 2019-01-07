@@ -26,6 +26,12 @@ Rengeteg cikk foglalkozik az ORM problémáival:
 * The Data Retrieval Mechansim Concern
 * The Partial-Object Problem and the Load-Time Paradox
 
+**Miért jó az SQL?**
+* [How Modern SQL Databases Come up with Algorithms that You Would Have Never Dreamed Of by Lukas Eder](https://www.youtube.com/watch?v=wTPGW1PNy_Y)
+* [Why SQL Is Neither Legacy, nor Low-Level, nor Difficult, nor the Wrong Place for (Business) Data Logic, but Is Simply Awesome!](https://www.vertabelo.com/blog/notes-from-the-lab/why-sql-is-neither-legacy-nor-low-level-but-simply-awesome)
+* [Modern SQL in Open Source and Commercial Databases](https://de.slideshare.net/MarkusWinand/modern-sql)
+* [https://www.youtube.com/watch?v=mgipNdAgQ3o](https://www.youtube.com/watch?v=mgipNdAgQ3o)
+
 ### Mi lehet a lényeg az ORM-nél?
 
 A kérdés nehéz, mivel az eredmény inkább hasonlít egy absztrakt festményre, mint egy karikatúrára.
