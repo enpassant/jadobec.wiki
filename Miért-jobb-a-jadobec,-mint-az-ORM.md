@@ -5,7 +5,7 @@ Az absztrakció olyan, mint a kétélű fegyver. Életmentő ha jól használjuk
 Elvonatkoztatás, elvonás, lényeges tulajdonságok kiemelése, elkülönítése.
 
 Ha jól használjuk, akkor olyan, mint a karikatúra, könnyen megérti mindenki, hogy mi volt a művész szándéka.
-Ha rosszul, akkor olyan, mint az [absztrakt festmény](https://hu.wikipedia.org/wiki/Absztrakt_m%C5%B1v%C3%A9szet#/media/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg), mindenki mást ért alatta.
+Ha rosszul, akkor olyan, mint az [absztrakt festmény](https://hu.wikipedia.org/wiki/Absztrakt_m%C5%B1v%C3%A9szet#/media/File:Kandinsky_-_Jaune_Rouge_Bleu.jpg), mindenki mást ért alatta és legtöbbször fogalmunk sincs, hogy mi is akar az lenni.
 
 A kulcs abban van, hogy mit tekintünk lényegesnek, mit emelünk ki. A programozásban vannak olyan absztrakciók, ahol a lényeg kicsit félremegy és ezért többet ártanak, mint amennyit használnak. Most az egyik ilyenről lesz szó, az ORM-ről.
 
@@ -138,7 +138,7 @@ private static DbCommand<Integer> insertData() {
 }
 ```
 
-`Repository.transaction` eredménye is egy `DbCommand`, így az további más függvényekkel kombinálható.
+A `Repository.transaction` eredménye is egy `DbCommand`, így az további más függvényekkel kombinálható.
 
 Itt van egy másik példa, aminek az eredménye szintén egy `DbCommand`:
 ```java
