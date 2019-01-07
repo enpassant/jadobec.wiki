@@ -55,6 +55,8 @@ Célok és megvalósításuk:
 
 ## 1. Külön fejleszthető legyen a relációs rész és a kód rész (adatmodell, business logika)
 
+Ez a legfontosabb cél, mivel az ORM-nél látott problémák legnagyobb részét megszünteti.
+
 A megvalósítás lényege, hogy nem rejtjük el a relációs részt, csak nagyon leegyszerűsítjük annak használatát. Meg kell adni az SQL-t, a lekérdezés eredményét explicit map-elni kell. Pl.:
 ```java
 Repository.querySingle(
